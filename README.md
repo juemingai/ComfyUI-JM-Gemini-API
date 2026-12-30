@@ -214,6 +214,30 @@ Based on Google's Gemini API
 
 For issues and feature requests, please visit the [GitHub repository](https://github.com/yourusername/ComfyUI-JM-Gemini-API/issues)
 
+## Optional Gemini Omni video
+
+**JM Gemini Omni Video (Deftrouter)** runs Gemini Omni 1.2 Flash through a third-party
+API. Use it only on a private ComfyUI host. Anyone who can queue this node can spend
+the host’s credits. Configure `JM_DEFTROUTER_API_KEY` in the server environment before
+launch. The node never reads the existing Gemini key or takes a key from the graph.
+
+1. Connect `quoted_usd` to a text display. Leave `action` at **quote** and enter a prompt,
+   3–15 seconds, 360p or 720p, and the orientation. For image-to-video, optionally
+   supply a previously uploaded image ID in `first_frame_id`. Quoting sends the
+   prompt and any file ID to the service without starting a job.
+2. To run a paid take, set **generate**, enter a unique `take_id` (letters, digits,
+   underscores or hyphens), and set a positive `max_quote_usd`. The node checks a
+   fresh quote before submitting once. This checks the quoted amount, without
+   guaranteeing the final bill. Connect `video_path` to use the downloaded MP4.
+3. After a polling or download failure, select **resume** and enter the reported
+   `video_id` with the same account key. Resume never submits a new job. If submission
+   itself was interrupted, check Task Logs before doing anything else. Each take ID
+   is an idempotency key for seven days. Reuse it only for an authorized retry of
+   the identical request. Change it for each intentional new take.
+
+The original Google nodes work without this setup. Editing existing videos is outside
+this node’s scope.
+
 ## Video Node Usage
 
 ### Node: JM Gemini Video Generator
